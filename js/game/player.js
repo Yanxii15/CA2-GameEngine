@@ -1,19 +1,18 @@
-import GameObject from '../engine/gameObject.js';
+import GameObject from '../engine/gameobject.js';
 import Renderer from '../engine/renderer.js';
-import game from '../engine/game.js';
 import Input from '../engine/input.js';
-import Physics from '../engine//physics.js';
+import Physics from '../engine/physics.js';
+import Images from '../engine/images.js';
 
 class Player extends GameObject {
     constructor(x, y) {
         super(x, y);
-        this.addComponent(new Renderer('blue', 35, 50));
+        this.addComponent(new Renderer('blue', 32, 48, Images.player));
         this.addComponent(new Input());
-        this.addComponent(new Physics({ x: 0, y: 0 },{ x: 0, y: 0 },{ x: 0, y: 0 }));
+        this.addComponent(new Physics({ x: 0, y: 0 },{ x: 0, y: 0 }));
     }
 
     update(deltaTime) {
-        super.update(deltaTime);
         const input = this.getComponent(Input);
         const physics = this.getComponent(Physics);
 
@@ -25,6 +24,8 @@ class Player extends GameObject {
         } else {
             physics.velocity.x = 0; // Stop horizontal movement
         }
+        
+        super.update(deltaTime);
     }
 }
 

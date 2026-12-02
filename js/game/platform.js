@@ -1,11 +1,12 @@
-import gameObject from './gameObject.js';
-import Renderer from './renderer.js';
-import Input from './input.js';
-import Physics from './physics.js';
+import GameObject from '../engine/gameobject.js';
+import Renderer from '../engine/renderer.js';
+import Physics from '../engine/physics.js';
 
-class Plaform extends gameObject {
+class Platform extends GameObject {
     constructor(x, y, width, height, color, image) {
         super(x, y);
         this.addComponent(new Renderer(color, width, height, image));
     }
 }
+
+export default Platform;
