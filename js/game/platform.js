@@ -7,6 +7,9 @@ class Platform extends GameObject {
         super(x, y);
         this.addComponent(new Renderer(color, width, height, image));
     }
+
+    const physics = this.getComponent(Physics);
+
 }
 
 export default Platform;

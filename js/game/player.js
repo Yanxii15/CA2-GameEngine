@@ -2,7 +2,8 @@ import GameObject from '../engine/gameobject.js';
 import Renderer from '../engine/renderer.js';
 import Input from '../engine/input.js';
 import Physics from '../engine/physics.js';
-import Images from '../engine/images.js';
+import Platform from './platform.js';
+import {Images, AudioFiles} from '../engine/resources.js';
 
 class Player extends GameObject {
     constructor(x, y) {
@@ -38,38 +39,40 @@ class Player extends GameObject {
             this.updateJump(deltaTime);
         }
 
-        startJump() {
-        if (this.isOnPlatform) {
-            this.isJumping = true;
-            this.jumpTimer = this.jumpTime;
-            this.getComponent(Physics).velocity.y = -this.jumpForce;
-            this.isOnPlatform = false;
-            };
-        };
 
-        updateJump(deltaTime) {
-        this.jumpTimer -= deltaTime;
-        if (this.jumpTimer <= 0 || this.getComponent(Physics).velocity.y > 0) {
-            this.isJumping = false;
-            };
-        };
 
-        this.isOnPlatform = false;  // Reset this before checking collisions with platforms
+        this.isOnPlatform = false;
         const platforms = this.game.gameObjects.filter((obj) => obj instanceof Platform );
         for (const platform of platforms) {
         if (physics.isColliding(platform.getComponent(Physics))) {
             if (!this.isJumping) {
                 physics.velocity.y = 0;
-            physics.acceleration.y = 0;
-            this.y = platform.y - this.renderer.height;
-            this.isOnPlatform = true;
+                physics.acceleration.y = 0;
+                this.y = platform.y - this.renderer.height;
+                this.isOnPlatform = true;
                 }
             }
         }
 
-
         super.update(deltaTime);
     }
+
+    startJump() {
+        if (this.isOnPlatform) {
+            this.isJumping = true;
+            this.jumpTimer = this.jumpTime;
+            this.getComponent(Physics).velocity.y = -this.jumpForce;
+            this.isOnPlatform = false;
+        }
+    };
+
+    updateJump(deltaTime) {
+        this.jumpTimer -= deltaTime;
+            if (this.jumpTimer <= 0 || this.getComponent(Physics).velocity.y > 0) {
+            this.isJumping = false;
+        }
+    };
+
 }
 
 export default Player;
