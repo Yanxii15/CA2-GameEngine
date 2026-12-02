@@ -20,6 +20,4 @@ Images.enemy.src = './resources/images/enemy/enemy.png'; // Update the image pat
 Images.collectible.src = "./resources/images/collectible/star.png";
 // Export the Images and AudioFiles objects so they can be imported and used in other modules.
 
-Images.
-
 export { Images, AudioFiles };
