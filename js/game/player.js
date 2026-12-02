@@ -10,6 +10,11 @@ class Player extends GameObject {
         this.addComponent(new Renderer('blue', 32, 48, Images.player));
         this.addComponent(new Input());
         this.addComponent(new Physics({ x: 0, y: 0 },{ x: 0, y: 0 }));
+        this.isOnPlatform = false;
+        this.isJumping = false;
+        this.jumpForce = 300;
+        this.jumpTime = 1.0;
+        this.jumpTimer = 0;
     }
 
     update(deltaTime) {
@@ -24,7 +29,45 @@ class Player extends GameObject {
         } else {
             physics.velocity.x = 0; // Stop horizontal movement
         }
-        
+
+        if (input.isKeyDown('ArrowUp') && this.isOnPlatform) {
+            this.startJump();
+        }
+
+        if (this.isJumping) {
+            this.updateJump(deltaTime);
+        }
+
+        startJump() {
+        if (this.isOnPlatform) {
+            this.isJumping = true;
+            this.jumpTimer = this.jumpTime;
+            this.getComponent(Physics).velocity.y = -this.jumpForce;
+            this.isOnPlatform = false;
+            };
+        };
+
+        updateJump(deltaTime) {
+        this.jumpTimer -= deltaTime;
+        if (this.jumpTimer <= 0 || this.getComponent(Physics).velocity.y > 0) {
+            this.isJumping = false;
+            };
+        };
+
+        this.isOnPlatform = false;  // Reset this before checking collisions with platforms
+        const platforms = this.game.gameObjects.filter((obj) => obj instanceof Platform );
+        for (const platform of platforms) {
+        if (physics.isColliding(platform.getComponent(Physics))) {
+            if (!this.isJumping) {
+                physics.velocity.y = 0;
+            physics.acceleration.y = 0;
+            this.y = platform.y - this.renderer.height;
+            this.isOnPlatform = true;
+                }
+            }
+        }
+
+
         super.update(deltaTime);
     }
 }
