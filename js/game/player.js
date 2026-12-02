@@ -9,6 +9,7 @@ class Player extends GameObject {
     constructor(x, y) {
         super(x, y);
         this.addComponent(new Renderer('blue', 32, 48, Images.player));
+        this.addComponent(this.renderer)
         this.addComponent(new Input());
         this.addComponent(new Physics({ x: 0, y: 0 },{ x: 0, y: 0 }));
         this.isOnPlatform = false;
