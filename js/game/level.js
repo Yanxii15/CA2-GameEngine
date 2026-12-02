@@ -12,18 +12,18 @@ class Level extends Game {
         this.camera.target = this.player;
         this.addGameObject(this.player);
         this.addGameObject(this.platform);
-        this.worldsEndX = this.platform.x + this.platform.width = width;
+        this.worldsEndX = this.platform.x + this.platform.width;
         this.worldsEndY = this.platform.y;
 
-        generateChunk(){
-
-        };
+        
     }
 
     update(deltaTime) {
         super.update(deltaTime);
 
     }
+
+    generateChunk(){};
 
 }
 

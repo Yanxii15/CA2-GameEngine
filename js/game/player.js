@@ -26,9 +26,9 @@ class Player extends GameObject {
 
         // Handle player movement based on input
         if (input.isKeyDown('ArrowLeft')) {
-            physics.velocity.x = -200; // Move left
+            physics.velocity.x = -this.speed; // Move left
         } else if (input.isKeyDown('ArrowRight')) {
-            physics.velocity.x = 200; // Move right
+            physics.velocity.x = this.speed; // Move right
         } else {
             physics.velocity.x = 0; // Stop horizontal movement
         }
