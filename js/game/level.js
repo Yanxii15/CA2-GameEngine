@@ -23,7 +23,18 @@ class Level extends Game {
 
     }
 
-    generateChunk(){};
+    generateChunk(){
+        int maxGap = 225;
+        int minGap = 60;
+        int maxWidth = 400;
+        int minWidth = 150;
+        int maxStepUp = 105;
+        int lowestY = this.canvas.height - 40;
+        int highestY = this.canvas.height - 300;
+
+        int num = Math.random();
+
+    };
 
 }
 
