@@ -14,7 +14,7 @@ class Player extends GameObject {
         this.addComponent(new Physics({ x: 0, y: 0 },{ x: 0, y: 0 }));
         this.isOnPlatform = false;
         this.isJumping = false;
-        this.jumpForce = 300;
+        this.jumpForce = 600;
         this.jumpTime = 1.0;
         this.jumpTimer = 0;
     }
