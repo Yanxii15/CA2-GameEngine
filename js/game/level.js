@@ -14,27 +14,42 @@ class Level extends Game {
         this.addGameObject(this.platform);
         this.worldsEndX = this.platform.x + this.platform.width;
         this.worldsEndY = this.platform.y;
+        this.maxGap = 225;
+        this.minGap = 60;
+        this.maxWidth = 400;
+        this.minWidth = 150;
+        this.maxStepUp = 105;
+        this.lowestY = this.canvas.height - 40;
 
         
     }
 
     update(deltaTime) {
         super.update(deltaTime);
-
+        if (camera.x + this.canvas.widh * 2 > this.worldsEndX - 400) {
+            this.generateChunk();
+        }
     }
 
-    generateChunk(){
-        int maxGap = 225;
-        int minGap = 60;
-        int maxWidth = 400;
-        int minWidth = 150;
-        int maxStepUp = 105;
-        int lowestY = this.canvas.height - 40;
-        int highestY = this.canvas.height - 300;
+    randomBetween(min, max) {
+        return Math.floor(Math.random() * (max - min + 1) + min);
+    }
 
-        int num = Math.random();
-
-    };
+    generateChunk() {
+        for (let i = 0; i < 5; i++) {
+            let gap = this.randomBetween(this.minGap, this.maxGap);
+            let width = this.randomBetween(this.minWidth, this.maxWidth);
+            let Y = this.worldsEndY - (this.lowestY + this.maxStepUp);
+            if (Y < this.highestY) {
+                Y = this.highestY;
+            } else {
+                Y = this.randomBetween(this.highestY, Y);
+            }
+            platform = new Platform(this.worldsEndX + gap, Y, width, 40, 'green');
+            this.addGameObject(platform);
+            this.worldsEndX = platform.x + platform.width;
+            this.worldsEndY = platform.y;
+        }
 
 }
 
