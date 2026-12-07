@@ -29,6 +29,16 @@ class Level extends Game {
         if (this.camera.x + this.canvas.width * 2 > this.worldsEndX) {
             this.generateChunk();
         }
+        //Procedural generation of platforms is the main "key feature" i ressearched/wantted ot add
+        // one aspect i struggled on was makign them "delete" when not in use
+        for (let i = 0; i < this.gameObjects.length; i++) {
+            const obj = this.gameObjects[i];
+            if (obj instanceof Platform) {
+                if (obj.x + obj.width < this.camera.x - this.canvas.width) {
+                    this.removeGameObject(obj);
+                    i--;
+                }
+            }
     }
 
     randomBetween(min, max) {
@@ -39,7 +49,7 @@ class Level extends Game {
         for (let i = 0; i < 5; i++) {
             let Y = this.randomBetween(this.worldsEndY - this.maxStepUp, this.lowestY);
             let gap = this.randomBetween(this.minGap, this.maxGap);
-            //let width = this.randomBetween(this.minWidth, this.maxWidth);
+            let width = this.randomBetween(this.minWidth, this.maxWidth);
             if (Y < this.highestY) {
                 Y = this.highestY;
             }
