@@ -1,3 +1,8 @@
+import GameObject from '../engine/gameobject.js';
+import Renderer from '../engine/renderer.js';
+import Player from './player.js';
+import Level from './level.js';
+
 class PlayerUI extends GameObject {
     constructor(player) {
         super(0, 0);

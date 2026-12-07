@@ -44,12 +44,7 @@ class Player extends GameObject {
             this.updateJump(deltaTime);
         }
 
-
-
         this.isOnPlatform = false;
-        this.safeX = this.platform.x + 20;
-        this.safeY = this.platform.y - this.renderer.height;
-        this.safeY = this.y;
         const platforms = this.game.gameObjects.filter((obj) => obj instanceof Platform );
         for (const platform of platforms) {
         if (physics.isColliding(platform.getComponent(Physics))) {
@@ -58,6 +53,9 @@ class Player extends GameObject {
                 physics.acceleration.y = 0;
                 this.y = platform.y - this.renderer.height;
                 this.isOnPlatform = true;
+                this.safeX = this.platform.x + 20;
+                this.safeY = this.platform.y - this.renderer.height;
+                this.safeY = this.y;
                 }
             }
         }

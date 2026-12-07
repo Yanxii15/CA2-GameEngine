@@ -28,6 +28,14 @@ class Level extends Game {
     }
 
     update(deltaTime) {
+
+        //Game Over
+        if (this.player.lives <= 0) {
+            this.isGameOver = true;
+            return;
+            //change text as well l8tr
+        }
+
         super.update(deltaTime);
         console.log(this.gameObjects.length);
         if (this.camera.x + this.canvas.width * 2 > this.worldsEndX) {
@@ -43,13 +51,6 @@ class Level extends Game {
                     this.removeGameObject(obj);
                 }
             }
-        }
-
-        //Game Over
-        if (this.player.lives <= 0) {
-            this.isGameOver = true;
-            return;
-            //change text as well l8tr
         }
     }
 
