@@ -25,6 +25,7 @@ class Level extends Game {
 
     update(deltaTime) {
         super.update(deltaTime);
+        console.log(this.gameObjects.length);
         if (this.camera.x + this.canvas.width * 2 > this.worldsEndX) {
             this.generateChunk();
         }
@@ -36,13 +37,11 @@ class Level extends Game {
 
     generateChunk() {
         for (let i = 0; i < 5; i++) {
+            let Y = this.randomBetween(this.worldsEndY - this.maxStepUp, this.lowestY);
             let gap = this.randomBetween(this.minGap, this.maxGap);
-            let width = this.randomBetween(this.minWidth, this.maxWidth);
-            let Y = this.worldsEndY - (this.lowestY + this.maxStepUp);
-            if (Y < this.lowestY) {
-                Y = this.lowestY;
-            } else {
-                Y = this.randomBetween(this.worldsEndY - this.maxStepUp, this.lowestY);
+            //let width = this.randomBetween(this.minWidth, this.maxWidth);
+            if (Y < this.highestY) {
+                Y = this.highestY;
             }
             const platform = new Platform(this.worldsEndX + gap, Y, width, 40, 'green');
             this.addGameObject(platform);
@@ -53,5 +52,4 @@ class Level extends Game {
 
 }
 
-console.log(this.gameObjects.length);
 export default Level;
