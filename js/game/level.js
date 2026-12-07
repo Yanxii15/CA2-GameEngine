@@ -3,11 +3,14 @@ import Player from './player.js';
 //import Renderer from '../engine/renderer.js';
 //import Confiner from '../engine/confiner.js';
 import Platform from './platform.js';
+import PlayerUI from './playerui.js';
 
 class Level extends Game {
     constructor(canvasName) {
         super(canvasName);
         this.player = new Player(0, 0);
+        this.playerUI = new PlayerUI(this.player);
+        this.addGameObject(this.playerUI);
         this.platform = new Platform(0, this.canvas.height - 40, 2000, 40, 'green', null);
         this.camera.target = this.player;
         this.addGameObject(this.player);
