@@ -53,8 +53,8 @@ class Player extends GameObject {
                 physics.acceleration.y = 0;
                 this.y = platform.y - this.renderer.height;
                 this.isOnPlatform = true;
-                this.safeX = this.platform.x + 20;
-                this.safeY = this.platform.y - this.renderer.height;
+                this.safeX = platform.x + 20;
+                this.safeY = platform.y - this.renderer.height;
                 this.safeY = this.y;
                 }
             }
