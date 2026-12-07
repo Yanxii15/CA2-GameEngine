@@ -39,12 +39,12 @@ class Level extends Game {
             let gap = this.randomBetween(this.minGap, this.maxGap);
             let width = this.randomBetween(this.minWidth, this.maxWidth);
             let Y = this.worldsEndY - (this.lowestY + this.maxStepUp);
-            if (Y < this.highestY) {
-                Y = this.highestY;
+            if (Y < this.lowestY) {
+                Y = this.lowestY;
             } else {
-                Y = this.randomBetween(this.highestY, Y);
+                Y = this.randomBetween(this.worldsEndY - this.maxStepUp, this.lowestY);
             }
-            platform = new Platform(this.worldsEndX + gap, Y, width, 40, 'green');
+            const platform = new Platform(this.worldsEndX + gap, Y, width, 40, 'green');
             this.addGameObject(platform);
             this.worldsEndX = platform.x + platform.width;
             this.worldsEndY = platform.y;
@@ -53,4 +53,5 @@ class Level extends Game {
 
 }
 
+console.log(this.gameObjects.length);
 export default Level;
