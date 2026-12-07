@@ -21,6 +21,7 @@ class Level extends Game {
         this.maxStepUp = 105;
         this.lowestY = this.canvas.height - 40;
         this.highestY = this.canvas.height - 300;
+        this.isGameOver = false;
     }
 
     update(deltaTime) {
@@ -29,6 +30,7 @@ class Level extends Game {
         if (this.camera.x + this.canvas.width * 2 > this.worldsEndX) {
             this.generateChunk();
         }
+
         //Procedural generation of platforms is the main "key feature" i ressearched/wantted ot add
         // one aspect i struggled on was makign them "delete" when not in use
         for (let i = 0; i < this.gameObjects.length; i++) {
@@ -38,6 +40,13 @@ class Level extends Game {
                     this.removeGameObject(obj);
                 }
             }
+        }
+
+        //Game Over
+        if (this.player.lives <= 0) {
+            this.isGameOver = true;
+            return;
+            //change text as well l8tr
         }
     }
 
