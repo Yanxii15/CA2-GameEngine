@@ -36,9 +36,9 @@ class Level extends Game {
             if (obj instanceof Platform) {
                 if (obj.x + obj.width < this.camera.x - this.canvas.width) {
                     this.removeGameObject(obj);
-                    i--;
                 }
             }
+        }
     }
 
     randomBetween(min, max) {
