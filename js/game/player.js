@@ -18,6 +18,7 @@ class Player extends GameObject {
         this.jumpTime = 1.0;
         this.jumpTimer = 0;
         this.speed = 300;
+        this.lives = 3;
     }
 
     update(deltaTime) {
@@ -74,6 +75,14 @@ class Player extends GameObject {
             this.isJumping = false;
         }
     };
+
+    looseLife() {
+        this.lives--;
+        if (this.lives <= 0) {
+            this.lives = 0;
+            // Handle game over logic here
+        }
+    }
 
 }
 
