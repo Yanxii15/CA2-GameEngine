@@ -20,13 +20,12 @@ class Level extends Game {
         this.minWidth = 150;
         this.maxStepUp = 105;
         this.lowestY = this.canvas.height - 40;
-
-        
+        this.highestY = this.canvas.height - 300;
     }
 
     update(deltaTime) {
         super.update(deltaTime);
-        if (camera.x + this.canvas.widh * 2 > this.worldsEndX - 400) {
+        if (this.camera.x + this.canvas.width * 2 > this.worldsEndX) {
             this.generateChunk();
         }
     }
@@ -50,6 +49,7 @@ class Level extends Game {
             this.worldsEndX = platform.x + platform.width;
             this.worldsEndY = platform.y;
         }
+    }
 
 }
 
