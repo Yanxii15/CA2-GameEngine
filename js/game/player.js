@@ -19,6 +19,8 @@ class Player extends GameObject {
         this.jumpTimer = 0;
         this.speed = 300;
         this.lives = 3;
+        this.safeX = 0;
+        this.safeY = 0;
     }
 
     update(deltaTime) {
@@ -45,6 +47,9 @@ class Player extends GameObject {
 
 
         this.isOnPlatform = false;
+        this.safeX = this.platform.x + 20;
+        this.safeY = this.platform.y - this.renderer.height;
+        this.safeY = this.y;
         const platforms = this.game.gameObjects.filter((obj) => obj instanceof Platform );
         for (const platform of platforms) {
         if (physics.isColliding(platform.getComponent(Physics))) {
@@ -54,6 +59,18 @@ class Player extends GameObject {
                 this.y = platform.y - this.renderer.height;
                 this.isOnPlatform = true;
                 }
+            }
+        }
+
+        //Death fall
+        if (this.y > this.game.canvas.height + 200) {
+            this.looseLife();
+            if (this.lives > 0) {
+                //respawn
+                this.x = this.safeX;
+                this.y = this.safeY;
+                physics.velocity.x = 0;
+                physics.velocity.y = 0;
             }
         }
 
