@@ -68,6 +68,16 @@ class Level extends Game {
             }
             const platform = new Platform(this.worldsEndX + gap, Y, width, 40, 'green');
             this.addGameObject(platform);
+            let enemyChance = Math.random();
+            if (enemyChance < 0.3) {
+                const enemy = new Enemy(platform.x + platform.width / 2, platform.y - 40, 40, 40, 'red', null, 100, 1, platform.x, platform.x + platform.width);
+                this.addGameObject(enemy);
+            }
+            let coinChance = Math.random();
+            if (coinChance < 0.5) {
+                const coin = new Coin(platform.x + platform.width / 2, platform.y - 60, 20, 20, 'yellow', null);
+                this.addGameObject(coin);
+            }
             this.worldsEndX = platform.x + platform.width;
             this.worldsEndY = platform.y;
         }
