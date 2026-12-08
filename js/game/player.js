@@ -67,13 +67,6 @@ class Player extends GameObject {
         for (const enemy of enemies) {
             if (physics.isColliding(enemy.getComponent(Physics))) {
                 this.looseLife();
-                if (this.lives > 0) {
-                    //respawn
-                    this.x = this.safeX;
-                    this.y = this.safeY;
-                    physics.velocity.x = 0;
-                    physics.velocity.y = 0;
-                }
             }
         }
 
@@ -124,8 +117,20 @@ class Player extends GameObject {
         this.lives--;
         if (this.lives <= 0) {
             this.lives = 0;
-            // Handle game over logic here
+        } else {
+            //play sound
+            //const loseLifeSound = new Audio(AudioFiles.loseLife);
+            //loseLifeSound.play();
+            respawn();
         }
+    }
+
+    respawn() {
+        this.x = this.safeX;
+        this.y = this.safeY;
+        const physics = this.getComponent(Physics);
+        physics.velocity.x = 0;
+        physics.velocity.y = 0;
     }
 
 }
