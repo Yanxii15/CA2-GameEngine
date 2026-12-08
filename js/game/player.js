@@ -55,7 +55,6 @@ class Player extends GameObject {
                 this.isOnPlatform = true;
                 this.safeX = platform.x + 20;
                 this.safeY = platform.y - this.renderer.height;
-                this.safeY = this.y;
                 }
             }
         }

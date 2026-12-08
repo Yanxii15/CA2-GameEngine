@@ -1,7 +1,7 @@
 import GameObject from '../engine/gameobject.js';
 import Renderer from '../engine/renderer.js';
-import Player from './player.js';
-import Level from './level.js';
+//import Player from './player.js';
+//import Level from './level.js';
 
 class PlayerUI extends GameObject {
     constructor(player) {
@@ -14,7 +14,7 @@ class PlayerUI extends GameObject {
     update(deltaTime) {
         // Update the UI based on the player's state
         this.game.gameObjects.find((obj) => obj instanceof Player);
-        this.renderer.text = `Lives: ${this.player.lives} Distance: ${Math.floor(this.player.x / 100)}`;
+        playerUI.setText(`Lives: ${this.player.lives} Distance: ${Math.floor(this.player.x / 100)}`);
     }
 }
 

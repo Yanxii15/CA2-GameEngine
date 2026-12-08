@@ -9,12 +9,12 @@ class Level extends Game {
     constructor(canvasName) {
         super(canvasName);
         this.player = new Player(0, 0);
-        this.playerUI = new PlayerUI(this.player);
-        this.addGameObject(this.playerUI);
         this.platform = new Platform(0, this.canvas.height - 40, 2000, 40, 'green', null);
         this.camera.target = this.player;
         this.addGameObject(this.player);
         this.addGameObject(this.platform);
+        this.playerUI = new PlayerUI(this.player);
+        this.addGameObject(this.playerUI);
         this.worldsEndX = this.platform.x + this.platform.width;
         this.worldsEndY = this.platform.y;
         this.maxGap = 225;
