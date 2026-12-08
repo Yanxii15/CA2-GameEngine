@@ -4,6 +4,8 @@ import Player from './player.js';
 //import Confiner from '../engine/confiner.js';
 import Platform from './platform.js';
 import PlayerUI from './playerui.js';
+import Enemy from './enemy.js';
+import Coin from './coin.js';
 
 class Level extends Game {
     constructor(canvasName) {

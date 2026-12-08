@@ -82,8 +82,8 @@ class Player extends GameObject {
             if (physics.isColliding(coin.getComponent(Physics))) {
                 this.game.removeGameObject(coin);
                 //play sound
-                const coinSound = new Audio(AudioFiles.coin);
-                coinSound.play();
+                //const coinSound = new Audio(AudioFiles.coin);
+                //coinSound.play();
             }
         }
 
