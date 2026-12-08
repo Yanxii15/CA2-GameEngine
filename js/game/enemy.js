@@ -13,6 +13,18 @@ class Enemy extends GameObject {
         this.minX = minX;
         this.maxX = maxX;
     }
+
+    update(deltaTime) {
+        const physics = this.getComponent(Physics);
+        physics.velocity.x = this.speed * this.direction;
+
+        if (this.x <= this.minX) {
+            this.direction = 1; // Move right
+        } else if (this.x + this.width >= this.maxX) {
+            this.direction = -1; // Move left
+        }
+        super.update(deltaTime);
+    }
 }
 
 export default Enemy;
