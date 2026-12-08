@@ -3,6 +3,8 @@ import Renderer from '../engine/renderer.js';
 import Input from '../engine/input.js';
 import Physics from '../engine/physics.js';
 import Platform from './platform.js';
+import Enemy from './enemy.js';
+import Coin from './coin.js';
 import {Images, AudioFiles} from '../engine/resources.js';
 
 class Player extends GameObject {
