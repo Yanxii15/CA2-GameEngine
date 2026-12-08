@@ -13,7 +13,9 @@ class PlayerUI extends GameObject {
 
     update(deltaTime) {
         // Update the UI based on the player's state
-        this.playerUI.setText(`Lives: ${this.player.lives} Distance: ${Math.floor(this.player.x / 100)}`);
+        this.playerUI.setText(`Lives: ${this.player.lives}`);
+        this.playerUI.setText(` Distance: ${Math.floor(this.player.x / 100)}`);
+        this.playerUI.setText(` Score: ${this.player.score}`);
     }
 }
 

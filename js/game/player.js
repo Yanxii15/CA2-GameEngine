@@ -23,6 +23,7 @@ class Player extends GameObject {
         this.lives = 3;
         this.safeX = 0;
         this.safeY = 0;
+        this.score = 0;
     }
 
     update(deltaTime) {
@@ -80,6 +81,7 @@ class Player extends GameObject {
         const coins = this.game.gameObjects.filter((obj) => obj instanceof Coin);
         for (const coin of coins) {
             if (physics.isColliding(coin.getComponent(Physics))) {
+                this.score += 10; 
                 this.game.removeGameObject(coin);
                 //play sound
                 //const coinSound = new Audio(AudioFiles.coin);
