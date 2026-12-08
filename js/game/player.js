@@ -59,6 +59,32 @@ class Player extends GameObject {
             }
         }
 
+        //collision with enemies
+        const enemies = this.game.gameObjects.filter((obj) => obj instanceof Enemy);
+        for (const enemy of enemies) {
+            if (physics.isColliding(enemy.getComponent(Physics))) {
+                this.looseLife();
+                if (this.lives > 0) {
+                    //respawn
+                    this.x = this.safeX;
+                    this.y = this.safeY;
+                    physics.velocity.x = 0;
+                    physics.velocity.y = 0;
+                }
+            }
+        }
+
+        //collision with coins
+        const coins = this.game.gameObjects.filter((obj) => obj instanceof Coin);
+        for (const coin of coins) {
+            if (physics.isColliding(coin.getComponent(Physics))) {
+                this.game.removeGameObject(coin);
+                //play sound
+                const coinSound = new Audio(AudioFiles.coin);
+                coinSound.play();
+            }
+        }
+
         //Death fall
         if (this.y > this.game.canvas.height + 200) {
             this.looseLife();
