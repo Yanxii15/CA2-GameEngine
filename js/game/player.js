@@ -75,6 +75,7 @@ class Player extends GameObject {
             if (physics.isColliding(enemy.getComponent(Physics))) {
                 this.looseLife();
                 this.iframesDuration = 1.0;
+                break;
                 }
             }
         }
