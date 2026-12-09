@@ -6,7 +6,7 @@ import { Images } from '../engine/resources.js';
 class Platform extends GameObject {
     constructor(x, y, width, height, color, image) {
         super(x, y);
-        this.addComponent(new HorizontalRenderer(color, width, height, image));
+        this.addComponent(new HorizontalRenderer(color, width, height, Images.platform));
         this.addComponent(new Physics({ x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 }));
         this.width = width;
     }

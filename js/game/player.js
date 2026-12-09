@@ -56,6 +56,13 @@ class Player extends GameObject {
             this.updateJump(deltaTime);
         }
 
+        draw(ctx) {
+        if (Math.floor(this.player.iframesDuration * 10) % 2 === 0) {
+            return;
+        }
+        super.draw(ctx);
+        }
+
         this.isOnPlatform = false;
         const platforms = this.game.gameObjects.filter((obj) => obj instanceof Platform );
         for (const platform of platforms) {
@@ -77,7 +84,6 @@ class Player extends GameObject {
             for (const enemy of enemies) {
             if (physics.isColliding(enemy.getComponent(Physics))) {
                 this.looseLife();
-                this.iframesDuration = 1.0;
                 break;
                 }
             }
@@ -99,9 +105,6 @@ class Player extends GameObject {
         //Death fall
         if (this.y > this.game.canvas.height + 200) {
             this.looseLife();
-            if (this.lives > 0) {
-                this.respawn();
-            }
         }
 
         super.update(deltaTime);
@@ -136,6 +139,7 @@ class Player extends GameObject {
     }
 
     respawn() {
+        this.iframesDuration = 1.5;
         this.x = this.safeX;
         this.y = this.safeY;
         const physics = this.getComponent(Physics);
