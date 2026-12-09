@@ -25,12 +25,16 @@ class Player extends GameObject {
         this.safeY = 0;
         this.score = 0;
         this.iframes = 0;
-        this.hittime = 0;
+        this.iframesDuration = 1.0;
     }
 
     update(deltaTime) {
         const input = this.getComponent(Input);
         const physics = this.getComponent(Physics);
+
+        if (this.iframesDuration > 0) {
+            this.iframesDuration -= deltaTime;
+        }
 
         // Handle player movement based on input
         if (input.isKeyDown('ArrowLeft')) {
@@ -65,12 +69,16 @@ class Player extends GameObject {
         }
 
         //collision with enemies
-        const enemies = this.game.gameObjects.filter((obj) => obj instanceof Enemy);
-        for (const enemy of enemies) {
+        if (this.iframesDuration <= 0) {
+            const enemies = this.game.gameObjects.filter((obj) => obj instanceof Enemy);
+            for (const enemy of enemies) {
             if (physics.isColliding(enemy.getComponent(Physics))) {
                 this.looseLife();
+                this.iframesDuration = 1.0;
+                }
             }
         }
+
 
         //collision with coins
         const coins = this.game.gameObjects.filter((obj) => obj instanceof Coin);
@@ -88,11 +96,7 @@ class Player extends GameObject {
         if (this.y > this.game.canvas.height + 200) {
             this.looseLife();
             if (this.lives > 0) {
-                //respawn
-                this.x = this.safeX;
-                this.y = this.safeY;
-                physics.velocity.x = 0;
-                physics.velocity.y = 0;
+                this.respawn();
             }
         }
 
@@ -123,7 +127,7 @@ class Player extends GameObject {
             //play sound
             //const loseLifeSound = new Audio(AudioFiles.loseLife);
             //loseLifeSound.play();
-            respawn();
+            this.respawn();
         }
     }
 
