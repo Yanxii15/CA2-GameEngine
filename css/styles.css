@@ -5,10 +5,13 @@ body {
     justify-content: center;
     align-items: center;
     height: 100vh;
-    background-color: skyblue; /* Red background color */
+    background-color: #d9d2c3;
 }
 
 /* Add border to the canvas element */
 canvas {
     border: 1px solid #fff; /* 1 pixel solid white border */
+    background: url('resources/images/notebook_art/bg_paper.png');
+    background-size: cover;
+    border-color: #264096; 
 }
