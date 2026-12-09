@@ -26,11 +26,14 @@ class Player extends GameObject {
         this.score = 0;
         this.iframes = 0;
         this.iframesDuration = 1.0;
+        this.distance = 0;
     }
 
     update(deltaTime) {
         const input = this.getComponent(Input);
         const physics = this.getComponent(Physics);
+
+        this.distance = Math.floor(this.x / 100);
 
         if (this.iframesDuration > 0) {
             this.iframesDuration -= deltaTime;

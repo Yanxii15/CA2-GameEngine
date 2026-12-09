@@ -10,7 +10,7 @@ class PlayerUI extends GameObject {
     }
 
     update(deltaTime) {
-        this.playerUI.text = `Lives: ${this.player.lives} | Score: ${this.player.score} | Distance: ${Math.floor(this.player.x)}`;
+        this.playerUI.text = `Lives: ${this.player.lives} | Score: ${this.player.score} | Distance: ${Math.floor(this.player.distance)}`;
     }
 }
 
