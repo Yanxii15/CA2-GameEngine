@@ -2,7 +2,8 @@
 const Images = {
   player: new Image(), // The Image instance for the player.
   enemy: new Image(),
-  collectible: new Image()// The Image instance for the enemy.
+  collectible: new Image(), // The Image instance for the enemy.
+  platform: new Image()
 };
 
 // Create an AudioFiles object to hold the file paths of the audio resources.

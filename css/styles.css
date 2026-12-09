@@ -11,7 +11,7 @@ body {
 /* Add border to the canvas element */
 canvas {
     border: 1px solid #fff; /* 1 pixel solid white border */
-    background: url('resources/images/notebook_art/bg_paper.png');
+    background: url('../resources/images/notebook_art/bg_paper.png');
     background-size: cover;
     border-color: #264096; 
 }

@@ -1,6 +1,7 @@
 import GameObject from '../engine/gameobject.js';
 import Physics from '../engine/physics.js';
-import HorizontalRenderer from '../engine/horizontalrenderer.js';
+import HorizontalRenderer from '../engine/horizontalTileRenderer.js';
+import { Images } from '../engine/resources.js';
 
 class Platform extends GameObject {
     constructor(x, y, width, height, color, image) {

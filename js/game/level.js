@@ -84,6 +84,15 @@ class Level extends Game {
         }
     }
 
+    draw(ctx) {
+        if (this.player.iframesDuration > 0) {
+            this.player.iframesDuration -= 1 / 60;
+            if (Math.floor(this.player.iframesDuration * 10) % 2 === 0) {
+                return;
+            }
+        }
+        super.draw(ctx);
+    }
 }
 
 export default Level;
