@@ -34,8 +34,9 @@ class Level extends Game {
         //Game Over
         if (this.player.lives <= 0) {
             this.isGameOver = true;
+            this.playerUI.gameOver();
             return;
-            //change text as well l8tr
+            
         }
 
         super.update(deltaTime);

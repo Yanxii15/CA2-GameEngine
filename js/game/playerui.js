@@ -12,6 +12,14 @@ class PlayerUI extends GameObject {
     update(deltaTime) {
         this.playerUI.text = `Lives: ${this.player.lives} | Score: ${this.player.score} | Distance: ${Math.floor(this.player.distance)}`;
     }
+
+    gameOver() {
+        this.playerUI.text = `Game Over! Final Score: ${this.player.score} | Distance: ${Math.floor(this.player.distance)}`;
+        this.playerUI.x = this.player.game.canvas.width / 2 - 150;
+        this.playerUI.y = this.player.game.canvas.height / 2;
+        this.playerUI.text = `Press R to Restart`;
+    }
+
 }
 
 export default PlayerUI;

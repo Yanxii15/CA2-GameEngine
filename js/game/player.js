@@ -56,7 +56,7 @@ class Player extends GameObject {
             this.updateJump(deltaTime);
         }
 
-        draw(ctx) {
+        draw(ctx){
         if (Math.floor(this.player.iframesDuration * 10) % 2 === 0) {
             return;
         }
