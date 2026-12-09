@@ -56,13 +56,6 @@ class Player extends GameObject {
             this.updateJump(deltaTime);
         }
 
-        draw(ctx){
-        if (Math.floor(this.player.iframesDuration * 10) % 2 === 0) {
-            return;
-        }
-        super.draw(ctx);
-        }
-
         this.isOnPlatform = false;
         const platforms = this.game.gameObjects.filter((obj) => obj instanceof Platform );
         for (const platform of platforms) {
@@ -108,6 +101,13 @@ class Player extends GameObject {
         }
 
         super.update(deltaTime);
+    }
+
+    draw(ctx){
+    if (this.iframesDuration > 0 && Math.floor(this.iframesDuration * 10) % 2 === 0) {
+            return;
+    }
+        super.draw(ctx);
     }
 
     startJump() {
