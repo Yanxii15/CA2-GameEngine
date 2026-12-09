@@ -48,7 +48,7 @@ class Level extends Game {
         // one aspect i struggled on was makign them "delete" when not in use
         for (let i = 0; i < this.gameObjects.length; i++) {
             const obj = this.gameObjects[i];
-            if (obj instanceof Platform) {
+            if (obj instanceof Platform || obj instanceof Enemy || obj instanceof Coin) {
                 if (obj.x + obj.width < this.camera.x - this.canvas.width) {
                     this.removeGameObject(obj);
                 }
