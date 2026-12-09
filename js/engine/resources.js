@@ -18,6 +18,7 @@ Images.player.src = './resources/images/notebook_art/player_idle_0.png'; // Upda
 // Set the source of the enemy image.
 Images.enemy.src = './resources/images/notebook_art/enemy_walk_0.png'; // Update the image path
 Images.collectible.src = "./resources/images/notebook_art/coin_0.png";
+Images.platform.src = "./resources/images/notebook_art/platform_tile.png";
 // Export the Images and AudioFiles objects so they can be imported and used in other modules.
 
 export { Images, AudioFiles };
