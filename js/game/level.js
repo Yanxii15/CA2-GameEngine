@@ -11,7 +11,7 @@ class Level extends Game {
     constructor(canvasName) {
         super(canvasName);
         this.player = new Player(0, 0);
-        this.platform = new Platform(0, this.canvas.height - 40, 2000, 40, 'green', null);
+        this.platform = new Platform(0, this.canvas.height - 40, this.canvas.width * 0.6, 40, 'green', null);
         this.camera.target = this.player;
         this.addGameObject(this.player);
         this.addGameObject(this.platform);
