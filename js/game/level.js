@@ -39,7 +39,6 @@ class Level extends Game {
         }
 
         super.update(deltaTime);
-        console.log(this.gameObjects.length);
         if (this.camera.x + this.canvas.width * 2 > this.worldsEndX) {
             this.generateChunk();
         }
