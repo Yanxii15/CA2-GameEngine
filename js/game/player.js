@@ -24,6 +24,8 @@ class Player extends GameObject {
         this.safeX = 0;
         this.safeY = 0;
         this.score = 0;
+        this.iframes = 0;
+        this.hittime = 0;
     }
 
     update(deltaTime) {
