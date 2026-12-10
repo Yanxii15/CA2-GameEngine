@@ -8,6 +8,21 @@ class Doodle extends GameObject {
         this.drawProgress = 0;
     }
 
+    draw(ctx) {
+        if (this.drawProgress < this.drawTime) {
+            const progress = this.drawProgress / this.drawTime;
+            const drawHeight = this.height * progress;
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(this.x, this.y + (this.height - drawHeight), this.width, drawHeight);
+            ctx.clip();
+            super.draw(ctx);
+            ctx.restore();
+        } else {
+            super.draw(ctx);
+        }
+    }
+
     update(deltaTime) {
         this.drawProgress += deltaTime;
         if (this.drawProgress >= this.drawTime) {
