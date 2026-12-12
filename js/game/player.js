@@ -33,7 +33,8 @@ class Player extends GameObject {
         const input = this.getComponent(Input);
         const physics = this.getComponent(Physics);
 
-        this.distance = Math.floor(this.x / 100);
+        // distance is a high-water mark, walking back shouldn't take it away
+        this.distance = Math.max(this.distance, Math.floor(this.x / 100));
 
         if (this.iframesDuration > 0) {
             this.iframesDuration -= deltaTime;
