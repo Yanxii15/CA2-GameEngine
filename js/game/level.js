@@ -1,7 +1,7 @@
 import Game from '../engine/game.js';
 import Player from './player.js';
 //import Renderer from '../engine/renderer.js';
-//import Confiner from '../engine/confiner.js';
+import Confiner from '../engine/confiner.js';
 import Platform from './platform.js';
 import PlayerUI from './playerui.js';
 import Enemy from './enemy.js';
@@ -10,9 +10,14 @@ import Coin from './coin.js';
 class Level extends Game {
     constructor(canvasName) {
         super(canvasName);
+        // every platform spawns inside this vertical band, start platform included
+        this.lowestY = this.canvas.height - 60;
+        this.highestY = this.canvas.height * 0.35;
         this.player = new Player(0, 0);
-        this.platform = new Platform(0, this.canvas.height - 40, this.canvas.width * 0.6, 40, 'green', null);
+        this.platform = new Platform(0, this.lowestY, this.canvas.width * 0.6, 40, 'green', null);
         this.camera.target = this.player;
+        // side-scroller, so an infinitely wide confiner pins the camera's y to 0 and leaves x free
+        this.camera.confiner = new Confiner(0, 0, Infinity, this.canvas.height);
         this.addGameObject(this.player);
         this.addGameObject(this.platform);
         this.playerUI = new PlayerUI(this.player);
@@ -24,8 +29,6 @@ class Level extends Game {
         this.maxWidth = 400;
         this.minWidth = 150;
         this.maxStepUp = 105;
-        this.lowestY = this.canvas.height - 40;
-        this.highestY = this.canvas.height - 300;
         this.isGameOver = false;
 
         // the player stops updating once it's game over, so restart has to listen from here
