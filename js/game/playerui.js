@@ -5,7 +5,7 @@ class PlayerUI extends GameObject {
     constructor(player) {
         super(0, 0);
         this.player = player;
-        this.playerUI = new UI('', 20, 20, '24px Arial', '#264096');
+        this.playerUI = new UI('', 20, 20, '32px "Patrick Hand", cursive', '#264096');
         this.addComponent(this.playerUI);
     }
 
