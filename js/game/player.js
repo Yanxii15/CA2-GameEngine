@@ -41,15 +41,18 @@ class Player extends GameObject {
             this.invincibleTimer -= deltaTime;
         }
 
-        if (input.isKeyDown('ArrowLeft')) {
+        // gravity and landing still run on the title screen, I just can't steer yet
+        const canMove = this.game.isStarted !== false;
+
+        if (canMove && input.isKeyDown('ArrowLeft')) {
             physics.velocity.x = -this.speed;
-        } else if (input.isKeyDown('ArrowRight')) {
+        } else if (canMove && input.isKeyDown('ArrowRight')) {
             physics.velocity.x = this.speed;
         } else {
             physics.velocity.x = 0;
         }
 
-        if (input.isKeyDown('ArrowUp') && this.isOnPlatform) {
+        if (canMove && input.isKeyDown('ArrowUp') && this.isOnPlatform) {
             this.startJump();
         }
 

@@ -1,4 +1,6 @@
 import Game from '../engine/game.js';
+import GameObject from '../engine/gameobject.js';
+import UI from '../engine/ui.js';
 import Player from './player.js';
 import Confiner from '../engine/confiner.js';
 import Platform from './platform.js';
@@ -39,9 +41,24 @@ class Level extends Game {
         this.minEnemySpeed = 70;
         this.maxEnemySpeed = 160;
         this.isGameOver = false;
+        this.isStarted = false;
+
+        // title card, dropped from the world as soon as Enter is pressed
+        this.startUI = new GameObject(0, 0);
+        this.startUI.addComponent(new UI('Notebook Runner', this.canvas.width / 2, this.canvas.height / 2 - 60,
+            '64px "Patrick Hand", cursive', '#264096', 'center'));
+        this.startUI.addComponent(new UI('Press Enter to start', this.canvas.width / 2, this.canvas.height / 2 + 20,
+            '36px "Patrick Hand", cursive', '#264096', 'center'));
+        this.startUI.addComponent(new UI('Arrow keys to run and jump', this.canvas.width / 2, this.canvas.height / 2 + 70,
+            '24px "Patrick Hand", cursive', '#6b7280', 'center'));
+        this.addGameObject(this.startUI);
 
         // the player stops updating once it's game over, so restart has to listen from here
         window.addEventListener('keydown', (event) => {
+            if (!this.isStarted && event.code === 'Enter') {
+                this.isStarted = true;
+                this.removeGameObject(this.startUI);
+            }
             if (this.isGameOver && event.code === 'KeyR') {
                 window.location.reload();
             }
