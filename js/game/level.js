@@ -6,6 +6,7 @@ import Platform from './platform.js';
 import PlayerUI from './playerui.js';
 import Enemy from './enemy.js';
 import Coin from './coin.js';
+import Background from './background.js';
 
 class Level extends Game {
     constructor(canvasName) {
@@ -13,6 +14,8 @@ class Level extends Game {
         // every platform spawns inside this vertical band, start platform included
         this.lowestY = this.canvas.height - 60;
         this.highestY = this.canvas.height * 0.35;
+        // added before anything else so it ends up behind the whole level
+        this.addGameObject(new Background());
         this.player = new Player(0, 0);
         this.platform = new Platform(0, this.lowestY, this.canvas.width * 0.6, 40, 'green', null);
         this.camera.target = this.player;
