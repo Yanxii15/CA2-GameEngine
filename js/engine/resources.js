@@ -1,29 +1,37 @@
-// Create an Images object to hold the Image instances for the player and the enemy.
+const BASE = './resources/images/notebook_art/';
+
+// Loads a list of frames in order, for the Animation component to cycle through.
+function loadFrames(names) {
+  return names.map((name) => {
+    const image = new Image();
+    image.src = BASE + name;
+    return image;
+  });
+}
+
+// Single images used as-is.
 const Images = {
-  player: new Image(), // The Image instance for the player.
-  enemy: new Image(),
-  collectible: new Image(), // The Image instance for the enemy.
   platform: new Image(),
   bgFar: new Image(),
   bgNear: new Image()
 };
 
-// Create an AudioFiles object to hold the file paths of the audio resources.
-const AudioFiles = {
-  jump: './resources/audio/jump.mp3', // The file path of the jump sound.
-  collect: './resources/audio/collect.mp3', // The file path of the collect sound.
-  // Add more audio file paths as needed
+// Frame lists, one entry per animation.
+const Animations = {
+  playerIdle: loadFrames(['player_idle_0.png', 'player_idle_1.png']),
+  playerRun: loadFrames(['player_run_0.png', 'player_run_1.png', 'player_run_2.png', 'player_run_3.png']),
+  playerJump: loadFrames(['player_jump.png']),
+  enemyWalk: loadFrames(['enemy_walk_0.png', 'enemy_walk_1.png', 'enemy_walk_2.png', 'enemy_walk_3.png']),
+  coinSpin: loadFrames(['coin_0.png', 'coin_1.png', 'coin_2.png', 'coin_3.png'])
 };
 
-// Set the source of the player image.
-Images.player.src = './resources/images/notebook_art/player_idle_0.png'; // Update the image path
+const AudioFiles = {
+  jump: './resources/audio/jump.mp3',
+  collect: './resources/audio/collect.mp3'
+};
 
-// Set the source of the enemy image.
-Images.enemy.src = './resources/images/notebook_art/enemy_walk_0.png'; // Update the image path
-Images.collectible.src = "./resources/images/notebook_art/coin_0.png";
-Images.platform.src = "./resources/images/notebook_art/platform_tile.png";
-Images.bgFar.src = "./resources/images/notebook_art/bg_far_doodles.png";
-Images.bgNear.src = "./resources/images/notebook_art/bg_near_doodles.png";
-// Export the Images and AudioFiles objects so they can be imported and used in other modules.
+Images.platform.src = BASE + 'platform_tile.png';
+Images.bgFar.src = BASE + 'bg_far_doodles.png';
+Images.bgNear.src = BASE + 'bg_near_doodles.png';
 
-export { Images, AudioFiles };
+export { Images, Animations, AudioFiles };

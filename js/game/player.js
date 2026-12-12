@@ -1,18 +1,25 @@
 import GameObject from '../engine/gameobject.js';
-import Renderer from '../engine/renderer.js';
+import Animator from '../engine/Animator.js';
+import Animation from '../engine/Animation.js';
 import Input from '../engine/input.js';
 import Physics from '../engine/physics.js';
 import Platform from './platform.js';
 import Enemy from './enemy.js';
 import Coin from './coin.js';
-import { Images } from '../engine/resources.js';
+import { Animations } from '../engine/resources.js';
 
 // The player: runs, jumps, loses lives and keeps the score.
 class Player extends GameObject {
     constructor(x, y) {
         super(x, y);
-        this.renderer = new Renderer('blue', 48, 72, Images.player);
+        this.renderer = new Animator('blue', 48, 72, Animations.playerIdle[0]);
+        // component first: Animator copies its gameObject onto each animation as it's added
         this.addComponent(this.renderer);
+        this.renderer.addAnimation('idle', new Animation('blue', 48, 72, Animations.playerIdle, 4));
+        this.renderer.addAnimation('run', new Animation('blue', 48, 72, Animations.playerRun, 10));
+        this.renderer.addAnimation('jump', new Animation('blue', 48, 72, Animations.playerJump, 1));
+        this.renderer.setAnimation('idle');
+        this.direction = 1;
         this.addComponent(new Input());
         this.addComponent(new Physics({ x: 0, y: 0 },{ x: 0, y: 0 },{ x: 0, y: 1200 }));
         this.isOnPlatform = false;
@@ -93,6 +100,20 @@ class Player extends GameObject {
                 this.score += 10;
                 this.game.removeGameObject(coin);
             }
+        }
+
+        // face the way I'm running, and show the pose that matches what I'm doing
+        if (physics.velocity.x < 0) {
+            this.direction = -1;
+        } else if (physics.velocity.x > 0) {
+            this.direction = 1;
+        }
+        if (!this.isOnPlatform) {
+            this.renderer.setAnimation('jump');
+        } else if (physics.velocity.x !== 0) {
+            this.renderer.setAnimation('run');
+        } else {
+            this.renderer.setAnimation('idle');
         }
 
         // fell off the bottom of the page

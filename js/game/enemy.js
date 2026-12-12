@@ -1,13 +1,17 @@
 import Doodle from './doodle.js';
-import Renderer from '../engine/renderer.js';
+import Animator from '../engine/Animator.js';
+import Animation from '../engine/Animation.js';
 import Physics from '../engine/physics.js';
-import {Images} from '../engine/resources.js';
+import { Animations } from '../engine/resources.js';
 
 // Patrols back and forth along the platform it spawned on.
 class Enemy extends Doodle {
     constructor(x, y, width, height, color, image, speed, direction, minX, maxX) {
         super(x, y);
-        this.addComponent(new Renderer(color, width, height, Images.enemy));
+        this.animator = new Animator(color, width, height, Animations.enemyWalk[0]);
+        this.addComponent(this.animator);
+        this.animator.addAnimation('walk', new Animation(color, width, height, Animations.enemyWalk, 8));
+        this.animator.setAnimation('walk');
         this.addComponent(new Physics({ x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 }));
         this.width = width;
         this.speed = speed;
