@@ -69,30 +69,27 @@ class Player extends GameObject {
 
         // land on anything I'm overlapping, and remember it as the respawn spot
         this.isOnPlatform = false;
-        const platforms = this.game.gameObjects.filter((obj) => obj instanceof Platform );
+        const platforms = this.game.gameObjects.filter((obj) => obj instanceof Platform);
         for (const platform of platforms) {
-        if (physics.isColliding(platform.getComponent(Physics))) {
-            if (!this.isJumping) {
+            if (physics.isColliding(platform.getComponent(Physics)) && !this.isJumping) {
                 physics.velocity.y = 0;
                 physics.acceleration.y = 0;
                 this.y = platform.y - this.renderer.height;
                 this.isOnPlatform = true;
                 this.safeX = platform.x + 20;
                 this.safeY = platform.y - this.renderer.height;
-                }
             }
         }
 
         if (this.invincibleTimer <= 0) {
             const enemies = this.game.gameObjects.filter((obj) => obj instanceof Enemy);
             for (const enemy of enemies) {
-            if (enemy.isDrawn() && physics.isColliding(enemy.getComponent(Physics))) {
-                this.looseLife();
-                break;
+                if (enemy.isDrawn() && physics.isColliding(enemy.getComponent(Physics))) {
+                    this.loseLife();
+                    break;
                 }
             }
         }
-
 
         const coins = this.game.gameObjects.filter((obj) => obj instanceof Coin);
         for (const coin of coins) {
@@ -118,7 +115,7 @@ class Player extends GameObject {
 
         // fell off the bottom of the page
         if (this.y > this.game.canvas.height + 200) {
-            this.looseLife();
+            this.loseLife();
         }
 
         super.update(deltaTime);
@@ -139,16 +136,16 @@ class Player extends GameObject {
             this.getComponent(Physics).velocity.y = -this.jumpForce;
             this.isOnPlatform = false;
         }
-    };
+    }
 
     updateJump(deltaTime) {
         this.jumpTimer -= deltaTime;
-            if (this.jumpTimer <= 0 || this.getComponent(Physics).velocity.y > 0) {
+        if (this.jumpTimer <= 0 || this.getComponent(Physics).velocity.y > 0) {
             this.isJumping = false;
         }
-    };
+    }
 
-    looseLife() {
+    loseLife() {
         this.lives--;
         if (this.lives <= 0) {
             this.lives = 0;

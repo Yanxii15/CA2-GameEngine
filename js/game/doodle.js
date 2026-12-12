@@ -4,7 +4,7 @@ import Renderer from '../engine/renderer.js';
 // Base for anything that gets drawn onto the page rather than just appearing.
 // Holds a 0->1 progress value and clips its own drawing to that fraction of its width.
 class Doodle extends GameObject {
-    constructor(x, y, drawDuration = 0.4) {
+    constructor(x, y, drawDuration = 1.2) {
         super(x, y);
         this.drawProgress = 0;
         this.drawDuration = drawDuration;
@@ -60,16 +60,32 @@ class Doodle extends GameObject {
         this.drawPenTip(ctx, this.x + revealed, bounds.height);
     }
 
-    // the nib itself, leaning the way a right hand would hold it
+    // the wet ink at the edge, then the pen itself leaning off to the upper right
     drawPenTip(ctx, edgeX, height) {
+        const bottom = this.y + height;
         ctx.save();
         ctx.strokeStyle = '#1f3470';
-        ctx.lineWidth = 2.5;
         ctx.lineCap = 'round';
+
+        // the stroke still being laid down
+        ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.moveTo(edgeX - 2, this.y - 5);
-        ctx.lineTo(edgeX + 3, this.y + height + 3);
+        ctx.moveTo(edgeX - 3, this.y - 6);
+        ctx.lineTo(edgeX + 4, bottom + 4);
         ctx.stroke();
+
+        // the pen body, so it reads as something drawing rather than a stray line
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.moveTo(edgeX + 2, this.y - 8);
+        ctx.lineTo(edgeX + 30, this.y - 54);
+        ctx.stroke();
+
+        // nib
+        ctx.fillStyle = '#1f3470';
+        ctx.beginPath();
+        ctx.arc(edgeX + 1, this.y - 7, 4, 0, Math.PI * 2);
+        ctx.fill();
         ctx.restore();
     }
 }
