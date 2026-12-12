@@ -32,6 +32,12 @@ class Level extends Game {
         this.maxWidth = 400;
         this.minWidth = 150;
         this.maxStepUp = 105;
+        // difficulty eases from these toward the limits above, and stops there
+        this.rampDistance = 150;
+        this.minEnemyChance = 0.1;
+        this.maxEnemyChance = 0.45;
+        this.minEnemySpeed = 70;
+        this.maxEnemySpeed = 160;
         this.isGameOver = false;
 
         // the player stops updating once it's game over, so restart has to listen from here
@@ -66,29 +72,40 @@ class Level extends Game {
         }
     }
 
+    // 0 at the start, 1 once I've run rampDistance; never goes past 1
+    getDifficulty() {
+        return Math.min(1, this.player.distance / this.rampDistance);
+    }
+
     randomBetween(min, max) {
         return Math.floor(Math.random() * (max - min + 1) + min);
     }
 
     generateChunk() {
+        const difficulty = this.getDifficulty();
+        // these only ever interpolate up to the jump-derived limits, so they stay clearable
+        const stepUp = this.maxStepUp * difficulty;
+        const gapCeiling = this.minGap + (this.maxGap - this.minGap) * difficulty;
+        const widthFloor = this.minWidth + (this.maxWidth - this.minWidth) * 0.5 * (1 - difficulty);
+        const enemyChance = this.minEnemyChance + (this.maxEnemyChance - this.minEnemyChance) * difficulty;
+        const enemySpeed = this.minEnemySpeed + (this.maxEnemySpeed - this.minEnemySpeed) * difficulty;
+
         for (let i = 0; i < 5; i++) {
-            let Y = this.randomBetween(this.worldsEndY - this.maxStepUp, this.lowestY);
-            let gap = this.randomBetween(this.minGap, this.maxGap);
-            let width = this.randomBetween(this.minWidth, this.maxWidth);
+            let Y = this.randomBetween(this.worldsEndY - stepUp, this.lowestY);
+            let gap = this.randomBetween(this.minGap, gapCeiling);
+            let width = this.randomBetween(widthFloor, this.maxWidth);
             if (Y < this.highestY) {
                 Y = this.highestY;
             }
             const platform = new Platform(this.worldsEndX + gap, Y, width, 40, 'green');
             this.addGameObject(platform);
-            let enemyChance = Math.random();
-            if (enemyChance < 0.3) {
+            if (Math.random() < enemyChance) {
                 const enemySize = 56;
                 const enemy = new Enemy(platform.x + platform.width / 2 - enemySize / 2, platform.y - enemySize,
-                    enemySize, enemySize, 'red', null, 100, 1, platform.x, platform.x + platform.width);
+                    enemySize, enemySize, 'red', null, enemySpeed, 1, platform.x, platform.x + platform.width);
                 this.addGameObject(enemy);
             }
-            let coinChance = Math.random();
-            if (coinChance < 0.5) {
+            if (Math.random() < 0.5) {
                 const coinSize = 32;
                 const coin = new Coin(platform.x + platform.width / 2 - coinSize / 2, platform.y - 70,
                     coinSize, coinSize, 'yellow', null);
