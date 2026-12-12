@@ -1,9 +1,9 @@
-import GameObject from '../engine/gameobject.js';
+import Doodle from './doodle.js';
 import Physics from '../engine/physics.js';
 import HorizontalRenderer from '../engine/horizontalTileRenderer.js';
 import { Images } from '../engine/resources.js';
 
-class Platform extends GameObject {
+class Platform extends Doodle {
     constructor(x, y, width, height, color, image) {
         super(x, y);
         this.addComponent(new HorizontalRenderer(color, width, height, Images.platform));

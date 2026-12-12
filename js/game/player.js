@@ -76,7 +76,7 @@ class Player extends GameObject {
         if (this.iframesDuration <= 0) {
             const enemies = this.game.gameObjects.filter((obj) => obj instanceof Enemy);
             for (const enemy of enemies) {
-            if (physics.isColliding(enemy.getComponent(Physics))) {
+            if (enemy.isDrawn() && physics.isColliding(enemy.getComponent(Physics))) {
                 this.looseLife();
                 break;
                 }
