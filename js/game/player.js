@@ -5,8 +5,9 @@ import Physics from '../engine/physics.js';
 import Platform from './platform.js';
 import Enemy from './enemy.js';
 import Coin from './coin.js';
-import {Images, AudioFiles} from '../engine/resources.js';
+import { Images } from '../engine/resources.js';
 
+// The player: runs, jumps, loses lives and keeps the score.
 class Player extends GameObject {
     constructor(x, y) {
         super(x, y);
@@ -24,8 +25,8 @@ class Player extends GameObject {
         this.safeX = 0;
         this.safeY = 0;
         this.score = 0;
-        this.iframes = 0;
-        this.iframesDuration = 1.0;
+        this.invincibleTime = 1.5;
+        this.invincibleTimer = 0;
         this.distance = 0;
     }
 
@@ -36,17 +37,16 @@ class Player extends GameObject {
         // distance is a high-water mark, walking back shouldn't take it away
         this.distance = Math.max(this.distance, Math.floor(this.x / 100));
 
-        if (this.iframesDuration > 0) {
-            this.iframesDuration -= deltaTime;
+        if (this.invincibleTimer > 0) {
+            this.invincibleTimer -= deltaTime;
         }
 
-        // Handle player movement based on input
         if (input.isKeyDown('ArrowLeft')) {
-            physics.velocity.x = -this.speed; // Move left
+            physics.velocity.x = -this.speed;
         } else if (input.isKeyDown('ArrowRight')) {
-            physics.velocity.x = this.speed; // Move right
+            physics.velocity.x = this.speed;
         } else {
-            physics.velocity.x = 0; // Stop horizontal movement
+            physics.velocity.x = 0;
         }
 
         if (input.isKeyDown('ArrowUp') && this.isOnPlatform) {
@@ -57,6 +57,7 @@ class Player extends GameObject {
             this.updateJump(deltaTime);
         }
 
+        // land on anything I'm overlapping, and remember it as the respawn spot
         this.isOnPlatform = false;
         const platforms = this.game.gameObjects.filter((obj) => obj instanceof Platform );
         for (const platform of platforms) {
@@ -72,8 +73,7 @@ class Player extends GameObject {
             }
         }
 
-        //collision with enemies
-        if (this.iframesDuration <= 0) {
+        if (this.invincibleTimer <= 0) {
             const enemies = this.game.gameObjects.filter((obj) => obj instanceof Enemy);
             for (const enemy of enemies) {
             if (enemy.isDrawn() && physics.isColliding(enemy.getComponent(Physics))) {
@@ -84,19 +84,15 @@ class Player extends GameObject {
         }
 
 
-        //collision with coins
         const coins = this.game.gameObjects.filter((obj) => obj instanceof Coin);
         for (const coin of coins) {
             if (physics.isColliding(coin.getComponent(Physics))) {
-                this.score += 10; 
+                this.score += 10;
                 this.game.removeGameObject(coin);
-                //play sound
-                //const coinSound = new Audio(AudioFiles.coin);
-                //coinSound.play();
             }
         }
 
-        //Death fall
+        // fell off the bottom of the page
         if (this.y > this.game.canvas.height + 200) {
             this.looseLife();
         }
@@ -106,7 +102,7 @@ class Player extends GameObject {
 
     // flicker while I'm invincible
     draw(ctx) {
-        if (this.iframesDuration > 0 && Math.floor(this.iframesDuration * 10) % 2 === 0) {
+        if (this.invincibleTimer > 0 && Math.floor(this.invincibleTimer * 10) % 2 === 0) {
             return;
         }
         super.draw(ctx);
@@ -133,15 +129,12 @@ class Player extends GameObject {
         if (this.lives <= 0) {
             this.lives = 0;
         } else {
-            //play sound
-            //const loseLifeSound = new Audio(AudioFiles.loseLife);
-            //loseLifeSound.play();
             this.respawn();
         }
     }
 
     respawn() {
-        this.iframesDuration = 1.5;
+        this.invincibleTimer = this.invincibleTime;
         this.x = this.safeX;
         this.y = this.safeY;
         const physics = this.getComponent(Physics);

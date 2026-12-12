@@ -1,6 +1,5 @@
 import Game from '../engine/game.js';
 import Player from './player.js';
-//import Renderer from '../engine/renderer.js';
 import Confiner from '../engine/confiner.js';
 import Platform from './platform.js';
 import PlayerUI from './playerui.js';
@@ -8,6 +7,7 @@ import Enemy from './enemy.js';
 import Coin from './coin.js';
 import Background from './background.js';
 
+// The level itself: owns the endless generator and the game over state.
 class Level extends Game {
     constructor(canvasName) {
         super(canvasName);
@@ -43,13 +43,10 @@ class Level extends Game {
     }
 
     update(deltaTime) {
-
-        //Game Over
         if (this.player.lives <= 0) {
             this.isGameOver = true;
             this.playerUI.gameOver();
             return;
-            
         }
 
         super.update(deltaTime);
@@ -57,8 +54,8 @@ class Level extends Game {
             this.generateChunk();
         }
 
-        //Procedural generation of platforms is the main "key feature" i ressearched/wantted ot add
-        // one aspect i struggled on was makign them "delete" when not in use
+        // procedural generation was the feature I researched for this CA; the part I struggled
+        // with was clearing objects away again once they're a screen behind me
         for (let i = 0; i < this.gameObjects.length; i++) {
             const obj = this.gameObjects[i];
             if (obj instanceof Platform || obj instanceof Enemy || obj instanceof Coin) {
@@ -85,12 +82,16 @@ class Level extends Game {
             this.addGameObject(platform);
             let enemyChance = Math.random();
             if (enemyChance < 0.3) {
-                const enemy = new Enemy(platform.x + platform.width / 2, platform.y - 56, 56, 56, 'red', null, 100, 1, platform.x, platform.x + platform.width);
+                const enemySize = 56;
+                const enemy = new Enemy(platform.x + platform.width / 2 - enemySize / 2, platform.y - enemySize,
+                    enemySize, enemySize, 'red', null, 100, 1, platform.x, platform.x + platform.width);
                 this.addGameObject(enemy);
             }
             let coinChance = Math.random();
             if (coinChance < 0.5) {
-                const coin = new Coin(platform.x + platform.width / 2, platform.y - 70, 32, 32, 'yellow', null);
+                const coinSize = 32;
+                const coin = new Coin(platform.x + platform.width / 2 - coinSize / 2, platform.y - 70,
+                    coinSize, coinSize, 'yellow', null);
                 this.addGameObject(coin);
             }
             this.worldsEndX = platform.x + platform.width;

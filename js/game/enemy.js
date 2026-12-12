@@ -3,6 +3,7 @@ import Renderer from '../engine/renderer.js';
 import Physics from '../engine/physics.js';
 import {Images} from '../engine/resources.js';
 
+// Patrols back and forth along the platform it spawned on.
 class Enemy extends Doodle {
     constructor(x, y, width, height, color, image, speed, direction, minX, maxX) {
         super(x, y);

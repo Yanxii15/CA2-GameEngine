@@ -3,6 +3,7 @@ import Physics from '../engine/physics.js';
 import HorizontalRenderer from '../engine/horizontalTileRenderer.js';
 import { Images } from '../engine/resources.js';
 
+// A ledge to stand on, tiled across its width.
 class Platform extends Doodle {
     constructor(x, y, width, height, color, image) {
         super(x, y);

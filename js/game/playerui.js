@@ -1,6 +1,7 @@
 import GameObject from '../engine/gameobject.js';
 import UI from '../engine/ui.js';
 
+// The HUD line, and the game over message that replaces it.
 class PlayerUI extends GameObject {
     constructor(player) {
         super(0, 0);

@@ -1,5 +1,4 @@
 // Import the required modules and classes.
-import Component from './component.js';
 import Renderer from './renderer.js';
 // The Renderer class extends Component and handles the visual representation of a game object.
 class HorizontalTileRenderer extends Renderer {
@@ -10,9 +9,6 @@ class HorizontalTileRenderer extends Renderer {
     this.width = width; // Initialize the width.
     this.height = height; // Initialize the height.
     this.image = image; // Initialize the image.
-    if(this.image)
-         console.log(this.image.complete );
-       
   }
 
   // The draw method handles rendering the game object on the canvas.
@@ -42,8 +38,6 @@ class HorizontalTileRenderer extends Renderer {
             let wLeft = ((x+w)-xPos);
             ctx.drawImage(this.image, 0, 0, wLeft/scale, this.image.naturalHeight, xPos, y, wLeft , h);
         }
-       
-       //ctx.drawImage(this.image, xPos, y, w, h);
       } 
       else if (flipX) {
         // If the image should be flipped, save the current drawing state,
@@ -55,7 +49,6 @@ class HorizontalTileRenderer extends Renderer {
         let scale = h / this.image.naturalHeight;
         let xPos = x;
         let scaledW = this.image.naturalWidth*scale;
-        console.log(this.image.naturalWidth +" , " + scale);
         while(xPos + scaledW < x+w)
         {
             ctx.drawImage(this.image, xPos, y, scaledW, h);
