@@ -14,10 +14,10 @@ class PlayerUI extends GameObject {
     }
 
     gameOver() {
-        this.playerUI.text = `Game Over! Final Score: ${this.player.score} | Distance: ${Math.floor(this.player.distance)}`;
-        this.playerUI.x = this.player.game.canvas.width / 2 - 150;
+        this.playerUI.text = `Game Over! Score: ${this.player.score} | Distance: ${this.player.distance} | Press R to restart`;
+        this.playerUI.textAlign = 'center';
+        this.playerUI.x = this.player.game.canvas.width / 2;
         this.playerUI.y = this.player.game.canvas.height / 2;
-        this.playerUI.text = `Press R to Restart`;
     }
 
 }

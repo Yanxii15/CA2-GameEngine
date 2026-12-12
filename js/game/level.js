@@ -27,6 +27,13 @@ class Level extends Game {
         this.lowestY = this.canvas.height - 40;
         this.highestY = this.canvas.height - 300;
         this.isGameOver = false;
+
+        // the player stops updating once it's game over, so restart has to listen from here
+        window.addEventListener('keydown', (event) => {
+            if (this.isGameOver && event.code === 'KeyR') {
+                window.location.reload();
+            }
+        });
     }
 
     update(deltaTime) {
